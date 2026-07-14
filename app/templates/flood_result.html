@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flood Risk Detected — Rising Waters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark"></span>
+        <span>
+          <span class="brand-name">Rising Waters</span><br>
+          <span class="brand-sub">Flood Risk Monitor</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('predict_form') }}">New Assessment</a>
+      </nav>
+    </div>
+
+    <div class="result-banner flood">
+      <div class="result-tag flood">⚠ High flood risk</div>
+      <h2 class="result-headline">This district shows a strong flood signal.</h2>
+      <p class="result-sub">
+        Based on the rainfall and weather readings entered, the model classifies
+        this as a likely flood event.
+        {% if proba is not none %}
+          Estimated flood probability: <strong class="mono">{{ "%.1f"|format(proba * 100) }}%</strong>.
+        {% endif %}
+        Consider issuing an evacuation advisory and alerting disaster-response teams.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Readings submitted</h3>
+      <table class="readout-table">
+        {% for f in fields %}
+        <tr>
+          <td>{{ f.label }}</td>
+          <td class="mono">{{ inputs[f.name] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+
+    <div class="form-actions" style="margin-top: 26px;">
+      <a class="btn" href="{{ url_for('predict_form') }}">Run another assessment</a>
+      <a class="btn btn-ghost" href="{{ url_for('home') }}">Back to home</a>
+    </div>
+
+    <footer>
+      This is a decision-support estimate, not an official warning. Confirm with
+      your regional meteorological department before taking action.
+    </footer>
+  </div>
+</body>
+</html>

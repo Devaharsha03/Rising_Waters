@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rising Waters — Flood Risk Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark"></span>
+        <span>
+          <span class="brand-name">Rising Waters</span><br>
+          <span class="brand-sub">Flood Risk Monitor</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('predict_form') }}">New Assessment</a>
+      </nav>
+    </div>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Early warning · Disaster preparedness</div>
+        <h1>Read the risk before the water rises.</h1>
+        <p>
+          Enter current rainfall, temperature, and cloud-cover readings for a district
+          and get an instant flood-risk classification — built to support evacuation
+          planning and resource allocation during monsoon season.
+        </p>
+        <a class="btn" href="{{ url_for('predict_form') }}">Run a new assessment →</a>
+      </div>
+
+      <div class="gauge-card">
+        <div class="gauge-label">
+          <span>Model readout</span>
+          <span>{{ model_name }}</span>
+        </div>
+        <div class="gauge-track">
+          <div class="gauge-water" style="height: {{ model_accuracy }}%;"></div>
+          <div class="gauge-ticks">
+            <span>100%</span>
+            <span>50%</span>
+            <span>0%</span>
+          </div>
+        </div>
+        <div class="gauge-label" style="margin-top: 12px; margin-bottom: 0;">
+          <span>Validated accuracy</span>
+          <span class="mono">{{ model_accuracy }}%</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="card">
+      <h3 style="margin-top:0;">How it works</h3>
+      <p style="color: var(--text-dim); line-height: 1.6;">
+        The model was trained on historical weather and rainfall records — annual
+        rainfall, monsoon (Jun–Sep) totals, cloud cover, humidity, and temperature —
+        paired with recorded flood outcomes. It learned the seasonal rainfall
+        patterns that most reliably precede a flood event.
+      </p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="num">10</div>
+          <div class="cap">weather &amp; rainfall inputs</div>
+        </div>
+        <div class="stat">
+          <div class="num">4</div>
+          <div class="cap">classifiers compared</div>
+        </div>
+        <div class="stat">
+          <div class="num">{{ model_accuracy }}%</div>
+          <div class="cap">test-set accuracy — {{ model_name }}</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Rising Waters is a demonstration flood-risk model trained on a small historical
+      dataset. Use it to support, not replace, official meteorological guidance and
+      local disaster-management advisories.
+    </footer>
+  </div>
+</body>
+</html>
